@@ -95,7 +95,7 @@ WORKDIR /src
 
 # Ahead of the manifests, so a dependency bump does not rebuild the tool. The
 # binary sits behind `cli`.
-RUN cargo install cargo-about --version 0.9.2 --locked --features cli
+RUN cargo install cargo-about --version 0.9.3 --locked --features cli
 
 # Needs an entry point to exist, but never compiles one.
 COPY Cargo.toml Cargo.lock about.toml about.hbs ./
