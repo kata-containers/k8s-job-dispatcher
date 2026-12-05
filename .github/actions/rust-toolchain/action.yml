@@ -29,7 +29,7 @@ runs:
         echo "channel=${channel}" >> "${GITHUB_OUTPUT}"
 
     - name: Install it
-      uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 # master 2026-08-05
+      uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master 2026-11-15
       with:
         toolchain: ${{ steps.pin.outputs.channel }}
         components: ${{ inputs.components }}

@@ -404,7 +404,7 @@ impl NodeOps {
                 return Ok(());
             };
 
-            let patch: json_patch::Patch =
+            let patch =
                 serde_json::from_value(json!(ops)).context("could not build the result patch")?;
             match self
                 .api
@@ -583,11 +583,10 @@ impl NodeOps {
             }
         }
 
-        let patch: json_patch::Patch =
-            serde_json::from_value(json!(ops)).map_err(|err| GuardedPatchError {
-                is_conflict: false,
-                error: anyhow::Error::new(err).context("failed to build the label patch"),
-            })?;
+        let patch = serde_json::from_value(json!(ops)).map_err(|err| GuardedPatchError {
+            is_conflict: false,
+            error: anyhow::Error::new(err).context("failed to build the label patch"),
+        })?;
 
         match self
             .api
@@ -663,7 +662,7 @@ impl NodeOps {
                 }
             }
 
-            let patch: json_patch::Patch = serde_json::from_value(json!(ops))
+            let patch = serde_json::from_value(json!(ops))
                 .context("could not build the node claim patch")?;
 
             match self
@@ -921,7 +920,7 @@ impl NodeOps {
                 return Ok(removed);
             }
 
-            let patch: json_patch::Patch = serde_json::from_value(json!([
+            let patch = serde_json::from_value(json!([
                 {"op": "test", "path": "/metadata/uid", "value": expected_uid},
                 {"op": "test", "path": "/metadata/resourceVersion", "value": version},
                 {"op": "replace", "path": "/spec/taints", "value": retained},
