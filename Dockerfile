@@ -12,7 +12,7 @@
 
 # The only place the compiler is named: CI installs this same version, and
 # dependabot bumps it here. Not the MSRV, which is Cargo.toml's rust-version.
-FROM --platform=$BUILDPLATFORM rust:1.99.1-trixie AS rust-base
+FROM --platform=$BUILDPLATFORM rust:1.100.1-trixie AS rust-base
 ENV TARGET_SYSROOT=""
 
 # ring compiles C, so every target needs a C compiler emitting its code.
@@ -95,7 +95,7 @@ WORKDIR /src
 
 # Ahead of the manifests, so a dependency bump does not rebuild the tool. The
 # binary sits behind `cli`.
-RUN cargo install cargo-about --version 0.9.2 --locked --features cli
+RUN cargo install cargo-about --version 0.9.3 --locked --features cli
 
 # Needs an entry point to exist, but never compiles one.
 COPY Cargo.toml Cargo.lock about.toml about.hbs ./
