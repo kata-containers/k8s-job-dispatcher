@@ -68,9 +68,11 @@ RUN rustup target add "${RUST_TARGET}"
 
 # Dependencies resolve from the manifests alone, so a placeholder entry point
 # keeps them in a layer that survives source changes.
+# Select the binary here so Cargo defers dependency-usage linting to the build
+# with real sources below; the placeholder intentionally uses no dependencies.
 COPY Cargo.toml Cargo.lock ./
 RUN mkdir -p src && echo 'fn main() {}' > src/main.rs && \
-	cargo build --release --locked --target "${RUST_TARGET}" && \
+	cargo build --release --locked --bin k8s-job-dispatcher --target "${RUST_TARGET}" && \
 	rm -rf src
 
 COPY src ./src
